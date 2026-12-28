@@ -1,0 +1,60 @@
+{
+  "questions": 12,
+  "transcript_chars": 3614,
+  "results": [
+    {
+      "chunk_size": 500,
+      "overlap": 100,
+      "chunks": 9,
+      "k": 3,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4167,
+      "mrr": 0.9444
+    },
+    {
+      "chunk_size": 500,
+      "overlap": 100,
+      "chunks": 9,
+      "k": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.25,
+      "mrr": 0.9444
+    },
+    {
+      "chunk_size": 1000,
+      "overlap": 200,
+      "chunks": 5,
+      "k": 3,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3889,
+      "mrr": 0.9167
+    },
+    {
+      "chunk_size": 1000,
+      "overlap": 200,
+      "chunks": 5,
+      "k": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2333,
+      "mrr": 0.9167
+    },
+    {
+      "chunk_size": 1500,
+      "overlap": 300,
+      "chunks": 3,
+      "k": 3,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4167,
+      "mrr": 1.0
+    },
+    {
+      "chunk_size": 1500,
+      "overlap": 300,
+      "chunks": 3,
+      "k": 5,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.25,
+      "mrr": 1.0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Welcome to this lecture on machine learning fundamentals. Today we will cover how models learn from data, how we evaluate them honestly, and how retrieval systems help language models answer questions from documents. Keep a notebook ready because we will connect every concept with a practical example from real projects.
+
+Supervised learning means the training data already contains the correct answer, called a label. For example, house price prediction uses past houses with known prices to learn a mapping from features like area and location to price. Classification predicts a category, while regression predicts a continuous number.
+
+Overfitting happens when a model memorises the training data instead of learning general patterns. A very deep decision tree can memorise every house, giving perfect training accuracy but poor results on new houses. Regularisation, pruning, and cross validation help control overfitting.
+
+Cross validation splits the training data into several folds. The model trains on some folds and validates on the remaining fold, rotating until every fold has been the validation set once. Averaging the scores gives a more reliable estimate than a single split.
+
+Data leakage is a silent killer of honest evaluation. Leakage happens when information from the test set, or from the future, enters training. If you scale features using statistics from the full dataset before splitting, the test information has already leaked into training.
+
+Embeddings convert text into vectors of numbers that capture meaning. Sentences with similar meaning have vectors that point in a similar direction. Cosine similarity measures the angle between two vectors, so semantic search can find relevant text even when the exact keywords differ.
+
+Chunking splits a long document or transcript into smaller pieces before embedding. Chunk size is a trade off: very small chunks lose context, while very large chunks mix many topics and dilute the meaning. Overlap between chunks preserves sentences that cross a boundary.
+
+A vector database such as FAISS stores embeddings and finds nearest neighbours quickly. Instead of comparing a query with every chunk using slow loops, the index structure makes semantic search fast even for thousands of chunks.
+
+Retrieval augmented generation, or RAG, first retrieves relevant chunks for a question and then gives those chunks to a language model as context. The model answers using the retrieved evidence, which reduces hallucination compared with answering from memory alone.
+
+Evaluating retrieval needs golden questions with known answers. Recall at k measures whether the correct chunk appears in the top k results. Precision at k measures how many of the top k chunks are actually relevant. Mean reciprocal rank rewards putting the first relevant chunk near the top.
+
+Random forest is an ensemble of many decision trees trained on random subsets of data and features. Averaging many trees reduces variance and usually beats a single tree. Feature importance from the forest shows which inputs influence the prediction most.
+
+Precision and recall matter when classes are imbalanced. Precision asks, of the cases predicted positive, how many were truly positive. Recall asks, of all truly positive cases, how many did we catch. The F1 score balances precision and recall into one number.
+
+Finally, deployment means serving the model through an API so real users can use it. A FastAPI or Flask backend receives input, runs the preprocessing pipeline and model, and returns a prediction. Monitoring after deployment checks whether data patterns drift over time.

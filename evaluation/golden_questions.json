@@ -1,0 +1,14 @@
+[
+ {"question": "What is supervised learning and what is a label?", "expected_phrase": "training data already contains the correct answer"},
+ {"question": "Why does a deep decision tree perform poorly on new data?", "expected_phrase": "memorises the training data"},
+ {"question": "How does cross validation give a reliable score?", "expected_phrase": "rotating until every fold"},
+ {"question": "What is data leakage in evaluation?", "expected_phrase": "information from the test set"},
+ {"question": "How do embeddings help semantic search?", "expected_phrase": "vectors that point in a similar direction"},
+ {"question": "Why do we overlap chunks when splitting documents?", "expected_phrase": "Overlap between chunks preserves sentences"},
+ {"question": "What does FAISS do in a RAG system?", "expected_phrase": "finds nearest neighbours quickly"},
+ {"question": "How does RAG reduce hallucination?", "expected_phrase": "answers using the retrieved evidence"},
+ {"question": "What is recall at k in retrieval evaluation?", "expected_phrase": "correct chunk appears in the top k"},
+ {"question": "Why does random forest beat a single decision tree?", "expected_phrase": "Averaging many trees reduces variance"},
+ {"question": "What is the difference between precision and recall?", "expected_phrase": "of all truly positive cases, how many did we catch"},
+ {"question": "What happens after a model is deployed through an API?", "expected_phrase": "Monitoring after deployment"}
+]
