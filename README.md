@@ -37,6 +37,32 @@ YouTube-RAG-Chatbot/
 └── README.md
 ```
 
+## Retrieval Evaluation (Measured Results)
+
+Retrieval quality was measured offline with 12 golden questions over a sample
+lecture transcript (`evaluation/sample_transcript.txt`). A retrieved chunk
+counts as relevant when it contains the expected answer phrase for the
+question. Chunking configurations were compared using
+`sentence-transformers/all-MiniLM-L6-v2` embeddings (via fastembed) for the
+offline benchmark; the app itself uses Ollama `nomic-embed-text` embeddings
+with FAISS. Reproduce with `python evaluation/evaluate_retrieval.py`; raw
+results are in `evaluation/retrieval_evaluation_results.json`.
+
+| Chunk size | Overlap | Chunks | k | Recall@k | Precision@k | MRR |
+|---|---|---|---|---|---|---|
+| 500 | 100 | 9 | 3 | 1.00 | 0.42 | 0.94 |
+| 500 | 100 | 9 | 5 | 1.00 | 0.25 | 0.94 |
+| 1000 (app default) | 200 | 5 | 3 | 1.00 | 0.39 | 0.92 |
+| 1000 (app default) | 200 | 5 | 5 | 1.00 | 0.23 | 0.92 |
+| 1500 | 300 | 3 | 3 | 1.00 | 0.42 | 1.00 |
+| 1500 | 300 | 3 | 5 | 1.00 | 0.25 | 1.00 |
+
+Note: this is a small-sample offline benchmark (12 questions, one sample
+transcript), so Recall@k saturates at 1.00. It verifies that the retrieval
+pipeline finds the correct chunk for every golden question and lets chunking
+settings be compared, but it is not a large-scale accuracy claim. A bigger
+golden set across multiple real lecture transcripts is the next step.
+
 ## Setup
 
 ### 1. Clone and install dependencies
@@ -101,29 +127,3 @@ Open `http://localhost:8501` in your browser.
 ## License
 
 MIT
-
-## Retrieval Evaluation (Measured Results)
-
-Retrieval quality was measured offline with 12 golden questions over a sample
-lecture transcript (`evaluation/sample_transcript.txt`). A retrieved chunk
-counts as relevant when it contains the expected answer phrase for the
-question. Chunking configurations were compared using
-`sentence-transformers/all-MiniLM-L6-v2` embeddings (via fastembed) for the
-offline benchmark; the app itself uses Ollama `nomic-embed-text` embeddings
-with FAISS. Reproduce with `python evaluation/evaluate_retrieval.py`; raw
-results are in `evaluation/retrieval_evaluation_results.json`.
-
-| Chunk size | Overlap | Chunks | k | Recall@k | Precision@k | MRR |
-|---|---|---|---|---|---|---|
-| 500 | 100 | 9 | 3 | 1.00 | 0.42 | 0.94 |
-| 500 | 100 | 9 | 5 | 1.00 | 0.25 | 0.94 |
-| 1000 (app default) | 200 | 5 | 3 | 1.00 | 0.39 | 0.92 |
-| 1000 (app default) | 200 | 5 | 5 | 1.00 | 0.23 | 0.92 |
-| 1500 | 300 | 3 | 3 | 1.00 | 0.42 | 1.00 |
-| 1500 | 300 | 3 | 5 | 1.00 | 0.25 | 1.00 |
-
-Note: this is a small-sample offline benchmark (12 questions, one sample
-transcript), so Recall@k saturates at 1.00. It verifies that the retrieval
-pipeline finds the correct chunk for every golden question and lets chunking
-settings be compared, but it is not a large-scale accuracy claim. A bigger
-golden set across multiple real lecture transcripts is the next step.
